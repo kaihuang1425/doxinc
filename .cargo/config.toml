@@ -1,0 +1,4 @@
+# link.exe and cl.exe stop at 260 characters. Intermediate files go to a short,
+# per-workspace path under the Cargo home; final binaries stay in ./target.
+[build]
+build-dir = "{cargo-cache-home}/build/{workspace-path-hash}"

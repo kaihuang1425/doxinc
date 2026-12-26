@@ -1,0 +1,553 @@
+{
+ "corpus": "SDL",
+ "headers": 94,
+ "lines": 84038,
+ "pages": 77,
+ "machine": {
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "logical_cpus": 32,
+  "cores": 16,
+  "ram_gb": 31.2,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6"
+ },
+ "tools": {
+  "doxygen": "1.18.0 (8e760943e5d9581a444cf327f43a0b4d20d29482)",
+  "doxinc": "doxinc 0.1.0 (rustc 1.96.0 (ac68faa20 2026-05-25); tree-sitter 0.27.3; tree-sitter-c 0.24.2; source 9bba1c253a4dc069)\noutput format: Doxygen 1.18.0 XML"
+ },
+ "note": "Cold means no output and no doxinc cache; the operating system's file cache was warm throughout.",
+ "extraction": {},
+ "site": {
+  "cold": {
+   "stock": {
+    "seconds": [
+     51.0628
+    ],
+    "peak_mb": [
+     375.5
+    ],
+    "others_cpu": [
+     0.076
+    ],
+    "extraction": [
+     5.3063
+    ],
+    "sphinx": [
+     45.7566
+    ],
+    "pages_read": [
+     78
+    ],
+    "summary": {
+     "n": 1,
+     "median": 51.0628,
+     "min": 51.0628,
+     "max": 51.0628,
+     "noisy_left_out": 0,
+     "extraction": 5.3063,
+     "sphinx": 45.7566
+    }
+   },
+   "stock-sync": {
+    "seconds": [
+     51.4631
+    ],
+    "peak_mb": [
+     375.5
+    ],
+    "others_cpu": [
+     0.082
+    ],
+    "extraction": [
+     6.1445
+    ],
+    "sphinx": [
+     45.3187
+    ],
+    "pages_read": [
+     78
+    ],
+    "summary": {
+     "n": 1,
+     "median": 51.4631,
+     "min": 51.4631,
+     "max": 51.4631,
+     "noisy_left_out": 0,
+     "extraction": 6.1445,
+     "sphinx": 45.3187
+    }
+   },
+   "mt-sync": {
+    "seconds": [
+     46.9033
+    ],
+    "peak_mb": [
+     376.0
+    ],
+    "others_cpu": [
+     0.079
+    ],
+    "extraction": [
+     3.7415
+    ],
+    "sphinx": [
+     43.1617
+    ],
+    "pages_read": [
+     78
+    ],
+    "summary": {
+     "n": 1,
+     "median": 46.9033,
+     "min": 46.9033,
+     "max": 46.9033,
+     "noisy_left_out": 0,
+     "extraction": 3.7415,
+     "sphinx": 43.1617
+    }
+   },
+   "doxinc": {
+    "seconds": [
+     44.7807
+    ],
+    "peak_mb": [
+     370.0
+    ],
+    "others_cpu": [
+     0.071
+    ],
+    "extraction": [
+     0.7603
+    ],
+    "sphinx": [
+     44.0204
+    ],
+    "pages_read": [
+     78
+    ],
+    "summary": {
+     "n": 1,
+     "median": 44.7807,
+     "min": 44.7807,
+     "max": 44.7807,
+     "noisy_left_out": 0,
+     "extraction": 0.7603,
+     "sphinx": 44.0204
+    }
+   }
+  },
+  "no-change": {
+   "stock": {
+    "seconds": [
+     51.7729,
+     52.1985,
+     51.297
+    ],
+    "peak_mb": [
+     369.2,
+     369.7,
+     369.9
+    ],
+    "others_cpu": [
+     0.064,
+     0.063,
+     0.063
+    ],
+    "extraction": [
+     5.1321,
+     5.469,
+     5.4442
+    ],
+    "sphinx": [
+     46.6408,
+     46.7295,
+     45.8528
+    ],
+    "pages_read": [
+     77,
+     77,
+     77
+    ],
+    "summary": {
+     "n": 3,
+     "median": 51.7729,
+     "min": 51.297,
+     "max": 52.1985,
+     "noisy_left_out": 0,
+     "extraction": 5.4442,
+     "sphinx": 46.6408
+    }
+   },
+   "stock-sync": {
+    "seconds": [
+     8.8672,
+     9.8327,
+     9.6064
+    ],
+    "peak_mb": [
+     163.3,
+     163.3,
+     163.1
+    ],
+    "others_cpu": [
+     0.087,
+     0.064,
+     0.065
+    ],
+    "extraction": [
+     4.7609,
+     5.5421,
+     5.3998
+    ],
+    "sphinx": [
+     4.1063,
+     4.2906,
+     4.2066
+    ],
+    "pages_read": [
+     0,
+     0,
+     0
+    ],
+    "summary": {
+     "n": 3,
+     "median": 9.6064,
+     "min": 8.8672,
+     "max": 9.8327,
+     "noisy_left_out": 0,
+     "extraction": 5.3998,
+     "sphinx": 4.2066
+    }
+   },
+   "mt-sync": {
+    "seconds": [
+     41.2424,
+     41.1377,
+     30.2235
+    ],
+    "peak_mb": [
+     329.8,
+     329.8,
+     250.7
+    ],
+    "others_cpu": [
+     0.079,
+     0.077,
+     0.08
+    ],
+    "extraction": [
+     3.3256,
+     3.517,
+     3.74
+    ],
+    "sphinx": [
+     37.9168,
+     37.6207,
+     26.4834
+    ],
+    "pages_read": [
+     53,
+     53,
+     38
+    ],
+    "summary": {
+     "n": 3,
+     "median": 41.1377,
+     "min": 30.2235,
+     "max": 41.2424,
+     "noisy_left_out": 0,
+     "extraction": 3.517,
+     "sphinx": 37.6207
+    }
+   },
+   "doxinc": {
+    "seconds": [
+     4.8295,
+     4.7772,
+     4.9408
+    ],
+    "peak_mb": [
+     163.3,
+     163.5,
+     162.9
+    ],
+    "others_cpu": [
+     0.072,
+     0.071,
+     0.127
+    ],
+    "extraction": [
+     0.5309,
+     0.5098,
+     0.571
+    ],
+    "sphinx": [
+     4.2986,
+     4.2673,
+     4.3697
+    ],
+    "pages_read": [
+     0,
+     0,
+     0
+    ],
+    "summary": {
+     "n": 3,
+     "median": 4.8295,
+     "min": 4.7772,
+     "max": 4.9408,
+     "noisy_left_out": 0,
+     "extraction": 0.5309,
+     "sphinx": 4.2986
+    }
+   }
+  },
+  "leaf-doc": {
+   "stock": {
+    "seconds": [
+     51.2332,
+     51.1508,
+     51.87,
+     51.6812,
+     50.9651
+    ],
+    "peak_mb": [
+     368.6,
+     370.5,
+     369.3,
+     368.8,
+     369.9
+    ],
+    "others_cpu": [
+     0.063,
+     0.065,
+     0.063,
+     0.063,
+     0.077
+    ],
+    "extraction": [
+     5.2611,
+     5.4172,
+     5.4503,
+     5.215,
+     4.8449
+    ],
+    "sphinx": [
+     45.9721,
+     45.7336,
+     46.4197,
+     46.4662,
+     46.1202
+    ],
+    "pages_read": [
+     77,
+     77,
+     77,
+     77,
+     77
+    ],
+    "summary": {
+     "n": 5,
+     "median": 51.2332,
+     "min": 50.9651,
+     "max": 51.87,
+     "noisy_left_out": 0,
+     "extraction": 5.2611,
+     "sphinx": 46.1202
+    }
+   },
+   "stock-sync": {
+    "seconds": [
+     13.0689,
+     13.2142,
+     13.0509,
+     13.0778,
+     13.1109
+    ],
+    "peak_mb": [
+     193.9,
+     193.9,
+     193.5,
+     194.2,
+     193.3
+    ],
+    "others_cpu": [
+     0.065,
+     0.067,
+     0.065,
+     0.064,
+     0.064
+    ],
+    "extraction": [
+     5.591,
+     5.5225,
+     5.5267,
+     5.4919,
+     5.51
+    ],
+    "sphinx": [
+     7.4778,
+     7.6917,
+     7.5242,
+     7.5859,
+     7.6008
+    ],
+    "pages_read": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "summary": {
+     "n": 5,
+     "median": 13.0778,
+     "min": 13.0509,
+     "max": 13.2142,
+     "noisy_left_out": 0,
+     "extraction": 5.5225,
+     "sphinx": 7.5859
+    }
+   },
+   "mt-sync": {
+    "seconds": [
+     26.6087,
+     41.4362,
+     50.7195,
+     33.0219,
+     49.6893
+    ],
+    "peak_mb": [
+     249.5,
+     327.2,
+     369.7,
+     291.0,
+     370.6
+    ],
+    "others_cpu": [
+     0.062,
+     0.064,
+     0.073,
+     0.062,
+     0.077
+    ],
+    "extraction": [
+     3.5,
+     3.5639,
+     3.5804,
+     3.5914,
+     3.5027
+    ],
+    "sphinx": [
+     23.1088,
+     37.8723,
+     47.1391,
+     29.4305,
+     46.1867
+    ],
+    "pages_read": [
+     32,
+     45,
+     77,
+     42,
+     77
+    ],
+    "summary": {
+     "n": 5,
+     "median": 41.4362,
+     "min": 26.6087,
+     "max": 50.7195,
+     "noisy_left_out": 0,
+     "extraction": 3.5639,
+     "sphinx": 37.8723
+    }
+   },
+   "doxinc": {
+    "seconds": [
+     8.1575,
+     8.1489,
+     8.3122,
+     8.2693,
+     8.2599
+    ],
+    "peak_mb": [
+     194.2,
+     194.1,
+     194.5,
+     194.1,
+     194.7
+    ],
+    "others_cpu": [
+     0.072,
+     0.077,
+     0.063,
+     0.064,
+     0.079
+    ],
+    "extraction": [
+     0.655,
+     0.6257,
+     0.6557,
+     0.6853,
+     0.6271
+    ],
+    "sphinx": [
+     7.5025,
+     7.5232,
+     7.6565,
+     7.584,
+     7.6328
+    ],
+    "pages_read": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "summary": {
+     "n": 5,
+     "median": 8.2599,
+     "min": 8.1489,
+     "max": 8.3122,
+     "noisy_left_out": 0,
+     "extraction": 0.655,
+     "sphinx": 7.584
+    }
+   },
+   "pages_that_differ_from_stock": [
+    "SDL_dlopennote_h.html",
+    "SDL_endian_h.html",
+    "SDL_error_h.html",
+    "SDL_events_h.html",
+    "SDL_filesystem_h.html",
+    "SDL_haptic_h.html",
+    "SDL_init_h.html",
+    "SDL_keycode_h.html",
+    "SDL_main_h.html",
+    "SDL_main_impl_h.html",
+    "SDL_mutex_h.html",
+    "SDL_stdinc_h.html",
+    "SDL_storage_h.html",
+    "SDL_system_h.html",
+    "SDL_test_compare_h.html",
+    "SDL_test_fuzzer_h.html",
+    "SDL_test_log_h.html",
+    "SDL_test_memory_h.html",
+    "SDL_timer_h.html",
+    "SDL_video_h.html",
+    "genindex.html",
+    "index.html"
+   ]
+  }
+ },
+ "stale_pages": [],
+ "seconds_to_create_a_program": {
+  "n": 108,
+  "median": 0.0145,
+  "min": 0.008,
+  "max": 0.066,
+  "p95": 0.053
+ },
+ "seconds_waited_for_an_idle_machine": 12.7
+}

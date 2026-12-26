@@ -1,0 +1,13 @@
+PROJECT_NAME           = "dangling-continuation-eof"
+OUTPUT_DIRECTORY       = build
+QUIET                  = YES
+INPUT                  = include
+FILE_PATTERNS          = *.h
+JAVADOC_AUTOBRIEF      = YES
+OPTIMIZE_OUTPUT_FOR_C  = YES
+MACRO_EXPANSION        = YES
+GENERATE_HTML          = NO
+GENERATE_LATEX         = NO
+GENERATE_XML           = YES
+XML_PROGRAMLISTING     = NO
+PREDEFINED             = DC_ON=1 \

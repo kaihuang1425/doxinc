@@ -1,0 +1,59 @@
+{
+  "about": "Pinned open-source headers used for comparison and timing. Nothing from them is stored in this repository; tools/bootstrap.py fetches them into .refs/corpora.",
+  "corpora": {
+    "libgit2": {
+      "url": "https://github.com/libgit2/libgit2",
+      "tag": "v2.0.0",
+      "commit": "b12839275d3de04acc82014fd689c507afd8d416",
+      "licence": "GPL-2.0 with a linking exception",
+      "headers": "include",
+      "excluded": [],
+      "pages": "doxygengroup",
+      "edits": [
+        {"id": "private-comment", "path": "inc/git2/blame.h", "append": "/* reviewed */\n"},
+        {"id": "leaf-doc", "path": "inc/git2/blame.h", "find": "Get the blame for a single file in the repository.", "with": "Get the blame for one file in the repository."},
+        {"id": "wide-doc", "path": "inc/git2/types.h", "find": "/** The maximum size of an object */", "with": "/** The largest size of an object */"},
+        {"id": "wide-macro", "path": "inc/git2/common.h", "find": "#define GIT_PATH_MAX 4096", "with": "#define GIT_PATH_MAX 8192"},
+        {"id": "rename", "path": "inc/git2/blame.h", "find": "git_blame_file(", "with": "git_blame_path("}
+      ]
+    },
+    "SDL": {
+      "url": "https://github.com/libsdl-org/SDL",
+      "tag": "release-3.4.22",
+      "commit": "4efb4a0d95e8187a77f2574d197e6843e483c5bf",
+      "licence": "Zlib",
+      "headers": "include",
+      "excluded": [
+        "inc/build_config and nine OpenGL/EGL headers: SDL's own Doxyfile excludes them",
+        "PREDEFINED has about 25 attribute macros that SDL's own Doxyfile lacks; doxinc refuses them otherwise"
+      ],
+      "pages": "doxygenfile",
+      "edits": [
+        {"id": "private-comment", "path": "inc/SDL3/SDL_timer.h", "append": "/* reviewed */\n"},
+        {"id": "leaf-doc", "path": "inc/SDL3/SDL_timer.h", "find": "Get the current value of the high resolution counter.", "with": "Get the value of the high resolution counter."},
+        {"id": "wide-doc", "path": "inc/SDL3/SDL_stdinc.h", "find": " * The number of elements in a static array.", "with": " * The number of elements of a static array."},
+        {"id": "wide-macro", "path": "inc/SDL3/SDL_stdinc.h", "find": "#define SDL_MAX_SINT8   ((Sint8)0x7F) ", "with": "#define SDL_MAX_SINT8   ((Sint8)127)  "}
+      ]
+    },
+    "libuv": {
+      "url": "https://github.com/libuv/libuv",
+      "tag": "v1.53.0",
+      "commit": "840404ce8ba7cc0204be52389a6cfff9f2c90fb6",
+      "licence": "MIT",
+      "headers": "include",
+      "excluded": ["inc/uv/win.h: it defines structs that uv/unix.h also defines, which doxinc refuses"],
+      "pages": "doxygenfile",
+      "edits": []
+    }
+  },
+  "generated": {
+    "command": "tools/gen_sdk.py --headers 60 --functions-per-header 25 --seed 7",
+    "edits": [
+      {"id": "private-comment", "path": "include/sdk_cache000.h", "append": "/* reviewed */\n"},
+      {"id": "leaf-doc", "path": "include/sdk_cache000.h", "find": "Called when a sdk_cache000 changes.", "with": "Called after a sdk_cache000 changes."},
+      {"id": "wide-doc", "path": "include/sdk_common.h", "find": "Library-wide settings.", "with": "Settings for the library."},
+      {"id": "wide-macro", "path": "include/sdk_common.h", "find": "#define SDK_SIZE_T unsigned int", "with": "#define SDK_SIZE_T unsigned long"},
+      {"id": "rename", "path": "include/sdk_cache000.h", "find": "sdk_cache000_trace(", "with": "sdk_cache000_follow(", "pages": [["docs/sdk_cache000.rst", "sdk_cache000_trace", "sdk_cache000_follow"]]}
+    ]
+  }
+}

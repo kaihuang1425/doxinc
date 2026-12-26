@@ -1,0 +1,759 @@
+{
+ "corpus": "libgit2",
+ "headers": 93,
+ "lines": 27242,
+ "pages": 54,
+ "machine": {
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "logical_cpus": 32,
+  "cores": 16,
+  "ram_gb": 31.2,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6"
+ },
+ "tools": {
+  "doxygen": "1.18.0 (8e760943e5d9581a444cf327f43a0b4d20d29482)",
+  "doxinc": "doxinc 0.1.0 (rustc 1.96.0 (ac68faa20 2026-05-25); tree-sitter 0.27.3; tree-sitter-c 0.24.2; source 9bba1c253a4dc069)\noutput format: Doxygen 1.18.0 XML"
+ },
+ "note": "Cold means no output and no doxinc cache; the operating system's file cache was warm throughout.",
+ "extraction": {},
+ "site": {
+  "cold": {
+   "stock": {
+    "seconds": [
+     20.0716
+    ],
+    "peak_mb": [
+     195.1
+    ],
+    "others_cpu": [
+     0.083
+    ],
+    "extraction": [
+     3.0537
+    ],
+    "sphinx": [
+     17.0179
+    ],
+    "pages_read": [
+     55
+    ],
+    "summary": {
+     "n": 1,
+     "median": 20.0716,
+     "min": 20.0716,
+     "max": 20.0716,
+     "noisy_left_out": 0,
+     "extraction": 3.0537,
+     "sphinx": 17.0179
+    }
+   },
+   "stock-sync": {
+    "seconds": [
+     20.809
+    ],
+    "peak_mb": [
+     195.6
+    ],
+    "others_cpu": [
+     0.084
+    ],
+    "extraction": [
+     3.5893
+    ],
+    "sphinx": [
+     17.2197
+    ],
+    "pages_read": [
+     55
+    ],
+    "summary": {
+     "n": 1,
+     "median": 20.809,
+     "min": 20.809,
+     "max": 20.809,
+     "noisy_left_out": 0,
+     "extraction": 3.5893,
+     "sphinx": 17.2197
+    }
+   },
+   "mt-sync": {
+    "seconds": [
+     19.7921
+    ],
+    "peak_mb": [
+     194.6
+    ],
+    "others_cpu": [
+     0.137
+    ],
+    "extraction": [
+     2.9627
+    ],
+    "sphinx": [
+     16.8294
+    ],
+    "pages_read": [
+     55
+    ],
+    "summary": {
+     "n": 1,
+     "median": 19.7921,
+     "min": 19.7921,
+     "max": 19.7921,
+     "noisy_left_out": 0,
+     "extraction": 2.9627,
+     "sphinx": 16.8294
+    }
+   },
+   "doxinc": {
+    "seconds": [
+     17.8384
+    ],
+    "peak_mb": [
+     195.6
+    ],
+    "others_cpu": [
+     0.08
+    ],
+    "extraction": [
+     0.5123
+    ],
+    "sphinx": [
+     17.3261
+    ],
+    "pages_read": [
+     55
+    ],
+    "summary": {
+     "n": 1,
+     "median": 17.8384,
+     "min": 17.8384,
+     "max": 17.8384,
+     "noisy_left_out": 0,
+     "extraction": 0.5123,
+     "sphinx": 17.3261
+    }
+   }
+  },
+  "no-change": {
+   "stock": {
+    "seconds": [
+     20.3756,
+     21.4832,
+     21.7006
+    ],
+    "peak_mb": [
+     188.8,
+     188.9,
+     188.7
+    ],
+    "others_cpu": [
+     0.084,
+     0.095,
+     0.089
+    ],
+    "extraction": [
+     3.3825,
+     3.2782,
+     3.0631
+    ],
+    "sphinx": [
+     16.9931,
+     18.205,
+     18.6375
+    ],
+    "pages_read": [
+     54,
+     54,
+     54
+    ],
+    "summary": {
+     "n": 3,
+     "median": 21.4832,
+     "min": 20.3756,
+     "max": 21.7006,
+     "noisy_left_out": 0,
+     "extraction": 3.2782,
+     "sphinx": 18.205
+    }
+   },
+   "stock-sync": {
+    "seconds": [
+     5.6752,
+     5.6333,
+     6.9203
+    ],
+    "peak_mb": [
+     115.0,
+     115.3,
+     115.3
+    ],
+    "others_cpu": [
+     0.077,
+     0.074,
+     0.108
+    ],
+    "extraction": [
+     3.3048,
+     3.19,
+     3.8513
+    ],
+    "sphinx": [
+     2.3703,
+     2.4432,
+     3.069
+    ],
+    "pages_read": [
+     0,
+     0,
+     0
+    ],
+    "summary": {
+     "n": 3,
+     "median": 5.6752,
+     "min": 5.6333,
+     "max": 6.9203,
+     "noisy_left_out": 0,
+     "extraction": 3.3048,
+     "sphinx": 2.4432
+    }
+   },
+   "mt-sync": {
+    "seconds": [
+     6.3433,
+     5.0086,
+     5.1513
+    ],
+    "peak_mb": [
+     129.4,
+     115.3,
+     115.0
+    ],
+    "others_cpu": [
+     0.095,
+     0.08,
+     0.109
+    ],
+    "extraction": [
+     2.3669,
+     2.5101,
+     2.5748
+    ],
+    "sphinx": [
+     3.9763,
+     2.4985,
+     2.5765
+    ],
+    "pages_read": [
+     2,
+     0,
+     0
+    ],
+    "summary": {
+     "n": 3,
+     "median": 5.1513,
+     "min": 5.0086,
+     "max": 6.3433,
+     "noisy_left_out": 0,
+     "extraction": 2.5101,
+     "sphinx": 2.5765
+    }
+   },
+   "doxinc": {
+    "seconds": [
+     2.8772,
+     2.6892,
+     3.0854
+    ],
+    "peak_mb": [
+     115.4,
+     115.2,
+     115.0
+    ],
+    "others_cpu": [
+     0.124,
+     0.055,
+     0.094
+    ],
+    "extraction": [
+     0.3147,
+     0.2795,
+     0.306
+    ],
+    "sphinx": [
+     2.5626,
+     2.4097,
+     2.7794
+    ],
+    "pages_read": [
+     0,
+     0,
+     0
+    ],
+    "summary": {
+     "n": 3,
+     "median": 2.8772,
+     "min": 2.6892,
+     "max": 3.0854,
+     "noisy_left_out": 0,
+     "extraction": 0.306,
+     "sphinx": 2.5626
+    }
+   }
+  },
+  "private-comment": {
+   "stock": {
+    "seconds": [
+     26.1651,
+     21.289,
+     20.556,
+     19.466,
+     19.5011
+    ],
+    "peak_mb": [
+     189.1,
+     189.3,
+     188.9,
+     189.0,
+     188.9
+    ],
+    "others_cpu": [
+     0.12,
+     0.091,
+     0.083,
+     0.061,
+     0.06
+    ],
+    "extraction": [
+     4.0697,
+     2.8555,
+     2.9547,
+     3.0263,
+     2.9407
+    ],
+    "sphinx": [
+     22.0954,
+     18.4335,
+     17.6013,
+     16.4397,
+     16.5604
+    ],
+    "pages_read": [
+     54,
+     54,
+     54,
+     54,
+     54
+    ],
+    "summary": {
+     "n": 5,
+     "median": 20.556,
+     "min": 19.466,
+     "max": 26.1651,
+     "noisy_left_out": 0,
+     "extraction": 2.9547,
+     "sphinx": 17.6013
+    }
+   },
+   "stock-sync": {
+    "seconds": [
+     7.4708,
+     7.4137,
+     5.5339,
+     5.4711,
+     5.6592
+    ],
+    "peak_mb": [
+     115.2,
+     115.0,
+     115.8,
+     115.9,
+     115.4
+    ],
+    "others_cpu": [
+     0.102,
+     0.094,
+     0.081,
+     0.064,
+     0.066
+    ],
+    "extraction": [
+     4.3841,
+     4.3219,
+     3.1544,
+     3.114,
+     3.1106
+    ],
+    "sphinx": [
+     3.0867,
+     3.0918,
+     2.3795,
+     2.3571,
+     2.5486
+    ],
+    "pages_read": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "summary": {
+     "n": 5,
+     "median": 5.6592,
+     "min": 5.4711,
+     "max": 7.4708,
+     "noisy_left_out": 0,
+     "extraction": 3.1544,
+     "sphinx": 2.5486
+    }
+   },
+   "mt-sync": {
+    "seconds": [
+     6.2933,
+     7.13,
+     6.0792,
+     6.4245,
+     6.5517
+    ],
+    "peak_mb": [
+     115.0,
+     128.3,
+     128.1,
+     130.8,
+     130.3
+    ],
+    "others_cpu": [
+     0.117,
+     0.097,
+     0.064,
+     0.068,
+     0.077
+    ],
+    "extraction": [
+     3.1638,
+     2.9688,
+     2.3825,
+     2.3784,
+     2.382
+    ],
+    "sphinx": [
+     3.1295,
+     4.1612,
+     3.6967,
+     4.0461,
+     4.1697
+    ],
+    "pages_read": [
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    "summary": {
+     "n": 5,
+     "median": 6.4245,
+     "min": 6.0792,
+     "max": 7.13,
+     "noisy_left_out": 0,
+     "extraction": 2.3825,
+     "sphinx": 4.0461
+    }
+   },
+   "doxinc": {
+    "seconds": [
+     3.5835,
+     2.8488,
+     2.8536,
+     2.8029,
+     2.6429
+    ],
+    "peak_mb": [
+     115.5,
+     115.3,
+     115.3,
+     115.1,
+     116.1
+    ],
+    "others_cpu": [
+     0.127,
+     0.08,
+     0.072,
+     0.081,
+     0.056
+    ],
+    "extraction": [
+     0.3571,
+     0.2987,
+     0.3077,
+     0.3045,
+     0.3021
+    ],
+    "sphinx": [
+     3.2264,
+     2.5501,
+     2.5459,
+     2.4984,
+     2.3408
+    ],
+    "pages_read": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "summary": {
+     "n": 5,
+     "median": 2.8488,
+     "min": 2.6429,
+     "max": 3.5835,
+     "noisy_left_out": 0,
+     "extraction": 0.3045,
+     "sphinx": 2.5459
+    }
+   },
+   "pages_that_differ_from_stock": [
+    "genindex.html",
+    "git_checkout.html",
+    "git_common.html",
+    "git_revwalk.html",
+    "git_tag.html",
+    "index.html"
+   ]
+  },
+  "rename": {
+   "stock": {
+    "seconds": [
+     19.7088,
+     19.3841,
+     21.4266,
+     19.1516,
+     19.7508
+    ],
+    "peak_mb": [
+     188.8,
+     189.1,
+     188.8,
+     188.8,
+     188.9
+    ],
+    "others_cpu": [
+     0.099,
+     0.066,
+     0.169,
+     0.064,
+     0.071
+    ],
+    "extraction": [
+     3.2791,
+     3.0646,
+     2.9036,
+     2.8951,
+     3.15
+    ],
+    "sphinx": [
+     16.4297,
+     16.3195,
+     18.523,
+     16.2565,
+     16.6007
+    ],
+    "pages_read": [
+     54,
+     54,
+     54,
+     54,
+     54
+    ],
+    "summary": {
+     "n": 5,
+     "median": 19.7088,
+     "min": 19.1516,
+     "max": 21.4266,
+     "noisy_left_out": 0,
+     "extraction": 3.0646,
+     "sphinx": 16.4297
+    }
+   },
+   "stock-sync": {
+    "seconds": [
+     20.2054,
+     19.6844,
+     20.3047,
+     19.4552,
+     19.5419
+    ],
+    "peak_mb": [
+     190.9,
+     189.6,
+     189.5,
+     188.9,
+     188.8
+    ],
+    "others_cpu": [
+     0.119,
+     0.063,
+     0.115,
+     0.068,
+     0.074
+    ],
+    "extraction": [
+     3.2746,
+     3.0564,
+     3.2802,
+     3.1666,
+     3.0832
+    ],
+    "sphinx": [
+     16.9308,
+     16.628,
+     17.0245,
+     16.2886,
+     16.4587
+    ],
+    "pages_read": [
+     54,
+     54,
+     54,
+     54,
+     54
+    ],
+    "summary": {
+     "n": 5,
+     "median": 19.6844,
+     "min": 19.4552,
+     "max": 20.3047,
+     "noisy_left_out": 0,
+     "extraction": 3.1666,
+     "sphinx": 16.628
+    }
+   },
+   "mt-sync": {
+    "seconds": [
+     18.7858,
+     18.6723,
+     18.7753,
+     18.7719,
+     18.8015
+    ],
+    "peak_mb": [
+     191.2,
+     189.2,
+     189.4,
+     189.5,
+     189.0
+    ],
+    "others_cpu": [
+     0.102,
+     0.065,
+     0.081,
+     0.072,
+     0.069
+    ],
+    "extraction": [
+     2.3305,
+     2.423,
+     2.4446,
+     2.3785,
+     2.4106
+    ],
+    "sphinx": [
+     16.4552,
+     16.2493,
+     16.3307,
+     16.3934,
+     16.3909
+    ],
+    "pages_read": [
+     54,
+     54,
+     54,
+     54,
+     54
+    ],
+    "summary": {
+     "n": 5,
+     "median": 18.7753,
+     "min": 18.6723,
+     "max": 18.8015,
+     "noisy_left_out": 0,
+     "extraction": 2.4106,
+     "sphinx": 16.3909
+    }
+   },
+   "doxinc": {
+    "seconds": [
+     17.0977,
+     16.6943,
+     16.9734,
+     16.7695,
+     16.6813
+    ],
+    "peak_mb": [
+     190.0,
+     189.8,
+     190.3,
+     190.8,
+     190.1
+    ],
+    "others_cpu": [
+     0.098,
+     0.071,
+     0.064,
+     0.064,
+     0.062
+    ],
+    "extraction": [
+     0.3225,
+     0.3111,
+     0.3162,
+     0.3041,
+     0.3064
+    ],
+    "sphinx": [
+     16.7752,
+     16.3832,
+     16.6571,
+     16.4655,
+     16.375
+    ],
+    "pages_read": [
+     54,
+     54,
+     54,
+     54,
+     54
+    ],
+    "summary": {
+     "n": 5,
+     "median": 16.7695,
+     "min": 16.6813,
+     "max": 17.0977,
+     "noisy_left_out": 0,
+     "extraction": 0.3111,
+     "sphinx": 16.4655
+    }
+   },
+   "pages_that_differ_from_stock": [
+    "genindex.html",
+    "git_checkout.html",
+    "git_common.html",
+    "git_revwalk.html",
+    "git_tag.html",
+    "index.html"
+   ]
+  }
+ },
+ "stale_pages": [],
+ "seconds_to_create_a_program": {
+  "n": 160,
+  "median": 0.0165,
+  "min": 0.008,
+  "max": 0.074,
+  "p95": 0.046
+ },
+ "seconds_waited_for_an_idle_machine": 20.6
+}

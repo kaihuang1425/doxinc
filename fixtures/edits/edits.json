@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "about": "Gate 2 edit scenarios for fixtures/c99lib. Apply each one to its own fresh copy of the fixture; they do not build on each other. apply_edit.py is a reference implementation.",
+  "operations": {
+    "replace": "In 'path', replace 'find' with 'with'. 'find' must occur exactly 'count' times (default 1) and every occurrence is replaced.",
+    "delete": "In 'path', remove 'find', which must occur exactly once.",
+    "move": "Remove 'find' from 'path' and insert it in 'to' directly before 'before'. Both must occur exactly once in their files.",
+    "add": "Create 'path' as a byte copy of 'source', which is relative to this file. 'path' must not exist yet."
+  },
+  "stock": "The 'stock' blocks record Doxygen 1.18.0 with Sphinx 9.2.0 and Breathe 5.1.0. The file lists compare the XML directory before and after the edit, ignoring Doxyfile.xml. 'warnings' counts Doxygen's warnings and 'sphinx' is the result of a full build with -W.",
+  "scenarios": [
+    {
+      "id": "comment-edit",
+      "title": "Reword one documentation comment",
+      "ops": [
+        {"op": "replace", "path": "include/rl_buffer.h", "find": "/** Counts the stored entries. */", "with": "/** Counts the entries that are stored now. */"}
+      ],
+      "checks": ["Only the brief of rl_buffer_count changes; every id and line stays the same."],
+      "stock": {"added": [], "removed": [], "changed": ["rl__buffer_8h.xml"], "warnings": 0, "sphinx": "pass"}
+    },
+    {
+      "id": "public-rename",
+      "title": "Rename rl_buffer_init and update every reference",
+      "ops": [
+        {"op": "replace", "path": "include/rl_buffer.h", "find": "rl_buffer_init", "with": "rl_buffer_setup", "count": 6},
+        {"op": "replace", "path": "docs/buffer.rst", "find": ".. doxygenfunction:: rl_buffer_init", "with": ".. doxygenfunction:: rl_buffer_setup"},
+        {"op": "replace", "path": "docs/index.rst", "find": ":c:func:`rl_buffer_init`", "with": ":c:func:`rl_buffer_setup`"}
+      ],
+      "checks": [
+        "The function gets a new id and the old id is gone.",
+        "Links from struct rl_buffer, rl_buffer_push, rl_buffer_clear and rl_buffer_dropped follow the new name."
+      ],
+      "stock": {"added": [], "removed": [], "changed": ["index.xml", "rl__buffer_8h.xml", "structrl__buffer.xml"], "warnings": 0, "sphinx": "pass"}
+    },
+    {
+      "id": "public-rename-dangling",
+      "title": "Rename rl_buffer_init but leave the comments that mention it",
+      "ops": [
+        {"op": "replace", "path": "include/rl_buffer.h", "find": "enum rl_status rl_buffer_init(", "with": "enum rl_status rl_buffer_setup("},
+        {"op": "replace", "path": "docs/buffer.rst", "find": ".. doxygenfunction:: rl_buffer_init", "with": ".. doxygenfunction:: rl_buffer_setup"},
+        {"op": "replace", "path": "docs/index.rst", "find": ":c:func:`rl_buffer_init`", "with": ":c:func:`rl_buffer_setup`"}
+      ],
+      "checks": [
+        "@ref rl_buffer_init in rl_buffer_push must be reported as unresolved.",
+        "The rl_buffer_init() mentions become plain text, including the one in structrl__buffer.xml."
+      ],
+      "stock": {"added": [], "removed": [], "changed": ["index.xml", "rl__buffer_8h.xml", "structrl__buffer.xml"], "warnings": 1, "sphinx": "pass"}
+    },
+    {
+      "id": "symbol-deletion",
+      "title": "Delete rl_status_text, which the other header links to",
+      "ops": [
+        {"op": "delete", "path": "include/rl_core.h", "find": "/**\n * Names a status code.\n *\n * @param status Value returned by rl_buffer_push() or another call.\n * @return A static string such as \"RL_OK\", never null.\n */\nconst char *rl_status_text(enum rl_status status);\n\n"}
+      ],
+      "checks": [
+        "The symbol leaves its file, its group and the index.",
+        "rl_buffer.h is not edited, but its rl_status_text() link must become plain text."
+      ],
+      "stock": {"added": [], "removed": [], "changed": ["group__rl__core.xml", "index.xml", "rl__buffer_8h.xml", "rl__core_8h.xml"], "warnings": 0, "sphinx": "pass"}
+    },
+    {
+      "id": "moved-definition",
+      "title": "Move enum rl_policy from rl_core.h to rl_buffer.h",
+      "ops": [
+        {"op": "move", "path": "include/rl_core.h", "find": "/** What a full buffer does with a new entry. */\nenum rl_policy {\n    RL_KEEP_OLD, /**< Refuse the new entry. */\n    RL_KEEP_NEW  /**< Replace the oldest entry. */\n};\n\n", "to": "include/rl_buffer.h", "before": "/**\n * @brief A ring buffer over storage owned by the caller.\n"}
+      ],
+      "checks": [
+        "The enum and its values take the id prefix of rl_buffer.h, so bookmarked URLs to them break in stock too.",
+        "Later lines shift in both headers."
+      ],
+      "stock": {"added": [], "removed": [], "changed": ["group__rl__core.xml", "index.xml", "rl__buffer_8h.xml", "rl__core_8h.xml", "structrl__buffer.xml", "structrl__entry__s.xml"], "warnings": 0, "sphinx": "pass"}
+    },
+    {
+      "id": "included-macro-change",
+      "title": "Change RL_INDEX_T in the header that rl_buffer.h includes",
+      "ops": [
+        {"op": "replace", "path": "include/rl_core.h", "find": "#define RL_INDEX_T unsigned int", "with": "#define RL_INDEX_T unsigned long"}
+      ],
+      "checks": [
+        "rl_buffer.h is not edited, but rl_buffer_init, rl_buffer_next and the members capacity and head change type.",
+        "Their ids change as well, because the id depends on the expanded declaration."
+      ],
+      "stock": {"added": [], "removed": [], "changed": ["index.xml", "rl__buffer_8h.xml", "rl__core_8h.xml", "structrl__buffer.xml"], "warnings": 0, "sphinx": "pass"}
+    },
+    {
+      "id": "predefined-flag-change",
+      "title": "Turn RL_HAVE_STATS off in the Doxyfile",
+      "ops": [
+        {"op": "replace", "path": "Doxyfile", "find": "RL_HAVE_STATS=1", "with": "RL_HAVE_STATS=0"},
+        {"op": "replace", "path": "docs/buffer.rst", "find": ".. doxygenfunction:: rl_buffer_dropped", "with": ".. doxygenfunction:: rl_buffer_no_stats"}
+      ],
+      "checks": ["No header is edited, but rl_buffer_dropped disappears and rl_buffer_no_stats appears."],
+      "stock": {"added": [], "removed": [], "changed": ["index.xml", "rl__buffer_8h.xml"], "warnings": 0, "sphinx": "pass"}
+    },
+    {
+      "id": "new-file",
+      "title": "Add a header that matches FILE_PATTERNS",
+      "ops": [
+        {"op": "add", "path": "include/rl_format.h", "source": "files/rl_format.h"},
+        {"op": "replace", "path": "docs/buffer.rst", "find": ".. doxygenfunction:: rl_buffer_rebase\n", "with": ".. doxygenfunction:: rl_buffer_rebase\n\n.. doxygenfunction:: rl_format_stamp\n"}
+      ],
+      "checks": [
+        "rl_format.h and rl_format_stamp are listed in the index.",
+        "rl_core.h is not edited, but the rl_format_stamp() text in rl_stamp becomes a link and the file gains an includedby entry.",
+        "Deleting the header again must remove rl__format_8h.xml and turn that link back into text."
+      ],
+      "stock": {"added": ["rl__format_8h.xml"], "removed": [], "changed": ["dir_d44c64559bbebec7f509842c48db8b23.xml", "index.xml", "rl__core_8h.xml"], "warnings": 0, "sphinx": "pass"}
+    }
+  ]
+}

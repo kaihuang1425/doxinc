@@ -1,0 +1,34 @@
+# XML-only build of the ring log API. Run from this directory.
+PROJECT_NAME           = "Ring Log"
+OUTPUT_DIRECTORY       = build
+QUIET                  = YES
+
+# Input
+INPUT                  = include
+FILE_PATTERNS          = *.h
+RECURSIVE              = YES
+EXCLUDE                = include/detail
+FULL_PATH_NAMES        = YES
+STRIP_FROM_PATH        = .
+
+# Preprocessor. The continuation, the += lines and the quotes all matter:
+# losing any one of them changes a declaration that truth.json checks.
+INCLUDE_PATH           = include
+MACRO_EXPANSION        = YES
+PREDEFINED             = RL_HAVE_STATS=1 \
+                         RL_API_LEVEL=3
+PREDEFINED            += "RL_COUNT_T=unsigned int"
+PREDEFINED            += "RL_DEPRECATED(msg)="
+
+# Extraction
+EXTRACT_ALL            = NO
+EXTRACT_STATIC         = YES
+JAVADOC_AUTOBRIEF      = YES
+OPTIMIZE_OUTPUT_FOR_C  = YES
+
+# Output
+GENERATE_HTML          = NO
+GENERATE_LATEX         = NO
+GENERATE_XML           = YES
+XML_OUTPUT             = xml
+XML_PROGRAMLISTING     = NO

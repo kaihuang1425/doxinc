@@ -1,0 +1,14 @@
+PROJECT_NAME           = "input-filter"
+OUTPUT_DIRECTORY       = build
+QUIET                  = YES
+INPUT                  = include
+FILE_PATTERNS          = *.h
+JAVADOC_AUTOBRIEF      = YES
+OPTIMIZE_OUTPUT_FOR_C  = YES
+MACRO_EXPANSION        = YES
+GENERATE_HTML          = NO
+GENERATE_LATEX         = NO
+GENERATE_XML           = YES
+XML_PROGRAMLISTING     = NO
+# Running this writes FILTER_RAN.marker to the working directory.
+INPUT_FILTER           = "echo filter-ran >FILTER_RAN.marker"

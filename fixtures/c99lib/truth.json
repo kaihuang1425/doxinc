@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "about": "Expected API of fixtures/c99lib, written by hand from the headers, the C99 rules and the Doxygen manual. It holds no ids and nothing copied from generated XML. tools/check_truth.py reads it.",
+  "rules": [
+    "signature: the declaration after macro expansion, without inline, attributes or default spacing. C tokens are compared, not text.",
+    "line: the line of the declared name; for a struct or enum, the line its declaration starts on.",
+    "brief: text of @brief, or else everything up to the first '.', '?' or '!' followed by white space (JAVADOC_AUTOBRIEF). That splits after 'e.g.' unless it is written 'e.g.\\ '.",
+    "detail: the remaining prose, without @param, @return and @see. Paragraphs are joined with one space.",
+    "direction: in, out, inout, or null when @param has no bracket.",
+    "refs: every link a symbol makes, once each. 'doc' comes from its comment (and those of its members or values), 'type' from its declared types. A name() form, #name and @ref link to anything documented; a bare word links only to a type or a file name.",
+    "refs: a name() form with no such symbol stays plain text. rl_stamp mentions rl_format_stamp(), which only the new-file scenario in ../edits defines.",
+    "refs: the parameter list of a typedef is plain text in this format, so it adds no 'type' links. A typedef that has the same name as its struct does not link to that struct.",
+    "A struct and its typedef are separate symbols that share one comment.",
+    "The list of symbols is complete: any other documented symbol is an error."
+  ],
+  "files": [
+    {
+      "name": "rl_core.h",
+      "path": "include/rl_core.h",
+      "includes": [],
+      "brief": "Status codes, entries and version macros shared by every ring log.",
+      "detail": "Include rl_buffer.h to get the buffer API as well.",
+      "refs": [{"where": "doc", "kind": "file", "name": "rl_buffer.h"}]
+    },
+    {
+      "name": "rl_buffer.h",
+      "path": "include/rl_buffer.h",
+      "includes": ["rl_core.h"],
+      "brief": "Fixed-size ring buffer of log entries.",
+      "detail": "",
+      "refs": []
+    }
+  ],
+  "groups": [
+    {
+      "name": "rl_core",
+      "title": "Core types",
+      "brief": "Types and helpers that do not need a buffer.",
+      "detail": "The buffer itself lives in rl_buffer.h.",
+      "refs": [{"where": "doc", "kind": "file", "name": "rl_buffer.h"}]
+    }
+  ],
+  "symbols": [
+    {
+      "kind": "macro",
+      "name": "RL_INDEX_T",
+      "file": "include/rl_core.h",
+      "line": 24,
+      "signature": "RL_INDEX_T",
+      "expansion": "unsigned int",
+      "params": [],
+      "returns": null,
+      "brief": "Integer type of every slot index.",
+      "detail": "It expands inside the declarations of rl_buffer.h.",
+      "group": null,
+      "refs": [{"where": "doc", "kind": "file", "name": "rl_buffer.h"}]
+    },
+    {
+      "kind": "typedef",
+      "name": "rl_stamp",
+      "file": "include/rl_core.h",
+      "line": 27,
+      "signature": "typedef unsigned long rl_stamp",
+      "params": [],
+      "returns": null,
+      "brief": "Time in microseconds since the log was opened.",
+      "detail": "See rl_format_stamp().",
+      "group": null,
+      "refs": []
+    },
+    {
+      "kind": "enum",
+      "name": "rl_policy",
+      "file": "include/rl_core.h",
+      "line": 30,
+      "signature": "enum rl_policy",
+      "brief": "What a full buffer does with a new entry.",
+      "detail": "",
+      "group": null,
+      "values": [
+        {"name": "RL_KEEP_OLD", "initializer": null, "brief": "Refuse the new entry.", "detail": ""},
+        {"name": "RL_KEEP_NEW", "initializer": null, "brief": "Replace the oldest entry.", "detail": ""}
+      ],
+      "refs": []
+    },
+    {
+      "kind": "macro",
+      "name": "RL_VERSION_ENCODE",
+      "file": "include/rl_core.h",
+      "line": 52,
+      "signature": "RL_VERSION_ENCODE(major, minor)",
+      "expansion": "(((major) << 8) | (minor))",
+      "params": [
+        {"name": "major", "type": null, "direction": null, "description": "Major version, 0 to 255."},
+        {"name": "minor", "type": null, "direction": null, "description": "Minor version, 0 to 255."}
+      ],
+      "returns": "The packed version, (major << 8) | minor.",
+      "brief": "Packs a version into one comparable integer.",
+      "detail": "Example: RL_VERSION_ENCODE(1, 2) is greater than RL_VERSION_ENCODE(1, 1).",
+      "group": "rl_core",
+      "refs": [{"where": "doc", "kind": "macro", "name": "RL_VERSION_ENCODE"}]
+    },
+    {
+      "kind": "enum",
+      "name": "rl_status",
+      "file": "include/rl_core.h",
+      "line": 55,
+      "signature": "enum rl_status",
+      "brief": "Result of a ring log call.",
+      "detail": "",
+      "group": "rl_core",
+      "values": [
+        {"name": "RL_OK", "initializer": "0", "brief": "The call succeeded.", "detail": ""},
+        {"name": "RL_ERR_FULL", "initializer": "-1", "brief": "No free slot: count >= capacity && policy < 1.", "detail": ""},
+        {"name": "RL_ERR_ARG", "initializer": "-22", "brief": "An argument was \"bad\", e.g.", "detail": "a null pointer."},
+        {"name": "RL_AGAIN", "initializer": null, "brief": "Follows RL_ERR_ARG, so its value is -21.", "detail": ""}
+      ],
+      "refs": [{"where": "doc", "kind": "enumvalue", "name": "RL_ERR_ARG"}]
+    },
+    {
+      "kind": "struct",
+      "name": "rl_entry_s",
+      "file": "include/rl_core.h",
+      "line": 67,
+      "signature": "struct rl_entry_s",
+      "brief": "One logged entry.",
+      "detail": "Entries are copied by rl_buffer_push(), so the caller keeps ownership.",
+      "group": "rl_core",
+      "members": [
+        {"name": "stamp", "line": 68, "type": "rl_stamp", "array": "", "brief": "When it happened, in µs; 0 ≤ stamp.", "detail": ""},
+        {"name": "text", "line": 69, "type": "const char *", "array": "", "brief": "UTF-8 text, e.g. \"naïve café 日本語 𝛼\".", "detail": ""},
+        {"name": "data", "line": 71, "type": "unsigned char", "array": "[16]", "brief": "Raw payload bytes.", "detail": ""}
+      ],
+      "refs": [
+        {"where": "doc", "kind": "function", "name": "rl_buffer_push"},
+        {"where": "type", "kind": "typedef", "name": "rl_stamp"}
+      ]
+    },
+    {
+      "kind": "typedef",
+      "name": "rl_entry",
+      "file": "include/rl_core.h",
+      "line": 72,
+      "signature": "typedef struct rl_entry_s rl_entry",
+      "params": [],
+      "returns": null,
+      "brief": "One logged entry.",
+      "detail": "Entries are copied by rl_buffer_push(), so the caller keeps ownership.",
+      "group": "rl_core",
+      "refs": [
+        {"where": "doc", "kind": "function", "name": "rl_buffer_push"},
+        {"where": "type", "kind": "struct", "name": "rl_entry_s"}
+      ]
+    },
+    {
+      "kind": "typedef",
+      "name": "rl_visit_fn",
+      "file": "include/rl_core.h",
+      "line": 81,
+      "signature": "typedef int rl_visit_fn(const rl_entry *entry, void *user)",
+      "params": [
+        {"name": "entry", "type": "const rl_entry *", "direction": "in", "description": "The entry being visited."},
+        {"name": "user", "type": "void *", "direction": "inout", "description": "Pointer given to rl_buffer_visit."}
+      ],
+      "returns": "0 to continue, any other value to stop.",
+      "brief": "Callback run once for each entry.",
+      "detail": "",
+      "group": "rl_core",
+      "refs": [{"where": "doc", "kind": "function", "name": "rl_buffer_visit"}]
+    },
+    {
+      "kind": "function",
+      "name": "rl_status_text",
+      "file": "include/rl_core.h",
+      "line": 89,
+      "signature": "const char *rl_status_text(enum rl_status status)",
+      "static": false,
+      "inline": false,
+      "params": [
+        {"name": "status", "type": "enum rl_status", "direction": null, "description": "Value returned by rl_buffer_push() or another call."}
+      ],
+      "returns": "A static string such as \"RL_OK\", never null.",
+      "brief": "Names a status code.",
+      "detail": "",
+      "group": "rl_core",
+      "refs": [
+        {"where": "doc", "kind": "function", "name": "rl_buffer_push"},
+        {"where": "type", "kind": "enum", "name": "rl_status"}
+      ]
+    },
+    {
+      "kind": "typedef",
+      "name": "rl_drop_fn",
+      "file": "include/rl_core.h",
+      "line": 98,
+      "signature": "typedef void (*rl_drop_fn)(const rl_entry *entry)",
+      "params": [
+        {"name": "entry", "type": "const rl_entry *", "direction": "in", "description": "The entry about to be overwritten."}
+      ],
+      "returns": null,
+      "brief": "Callback told about each entry that is dropped.",
+      "detail": "",
+      "group": null,
+      "refs": []
+    },
+    {
+      "kind": "function",
+      "name": "rl_min",
+      "file": "include/rl_core.h",
+      "line": 101,
+      "signature": "static unsigned int rl_min(unsigned int a, unsigned int b)",
+      "static": true,
+      "inline": false,
+      "params": [
+        {"name": "a", "type": "unsigned int", "direction": null, "description": null},
+        {"name": "b", "type": "unsigned int", "direction": null, "description": null}
+      ],
+      "returns": null,
+      "brief": "Smaller of two counts; this header only declares it.",
+      "detail": "",
+      "group": null,
+      "refs": []
+    },
+    {
+      "kind": "struct",
+      "name": "rl_buffer",
+      "file": "include/rl_buffer.h",
+      "line": 15,
+      "signature": "struct rl_buffer",
+      "brief": "A ring buffer over storage owned by the caller.",
+      "detail": "Set it up with rl_buffer_init() before any other call.",
+      "group": null,
+      "members": [
+        {"name": "slots", "line": 16, "type": "rl_entry *", "array": "", "brief": "Storage for the entries.", "detail": ""},
+        {"name": "capacity", "line": 17, "type": "unsigned int", "array": "", "brief": "Number of slots, > 0.", "detail": ""},
+        {"name": "head", "line": 18, "type": "unsigned int", "array": "", "brief": "Next slot to write; see rl_buffer_push().", "detail": ""}
+      ],
+      "refs": [
+        {"where": "doc", "kind": "function", "name": "rl_buffer_init"},
+        {"where": "doc", "kind": "function", "name": "rl_buffer_push"},
+        {"where": "type", "kind": "typedef", "name": "rl_entry"}
+      ]
+    },
+    {
+      "kind": "typedef",
+      "name": "rl_buffer",
+      "file": "include/rl_buffer.h",
+      "line": 19,
+      "signature": "typedef struct rl_buffer rl_buffer",
+      "params": [],
+      "returns": null,
+      "brief": "A ring buffer over storage owned by the caller.",
+      "detail": "Set it up with rl_buffer_init() before any other call.",
+      "group": null,
+      "refs": [{"where": "doc", "kind": "function", "name": "rl_buffer_init"}]
+    },
+    {
+      "kind": "function",
+      "name": "rl_buffer_init",
+      "file": "include/rl_buffer.h",
+      "line": 32,
+      "signature": "enum rl_status rl_buffer_init(rl_buffer *buf, rl_entry *slots, unsigned int capacity)",
+      "static": false,
+      "inline": false,
+      "params": [
+        {"name": "buf", "type": "rl_buffer *", "direction": "out", "description": "Buffer to set up."},
+        {"name": "slots", "type": "rl_entry *", "direction": "in", "description": "Storage for capacity entries."},
+        {"name": "capacity", "type": "unsigned int", "direction": "in", "description": "Number of slots, > 0."}
+      ],
+      "returns": "RL_OK, or RL_ERR_ARG if a pointer is null.",
+      "see": ["rl_buffer_push"],
+      "brief": "Prepares a buffer.",
+      "detail": "Nothing is allocated. The storage must outlive buf.",
+      "group": null,
+      "refs": [
+        {"where": "doc", "kind": "enumvalue", "name": "RL_OK"},
+        {"where": "doc", "kind": "enumvalue", "name": "RL_ERR_ARG"},
+        {"where": "doc", "kind": "function", "name": "rl_buffer_push"},
+        {"where": "type", "kind": "enum", "name": "rl_status"},
+        {"where": "type", "kind": "struct", "name": "rl_buffer"},
+        {"where": "type", "kind": "typedef", "name": "rl_entry"}
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "rl_buffer_push",
+      "file": "include/rl_buffer.h",
+      "line": 46,
+      "signature": "enum rl_status rl_buffer_push(rl_buffer *buf, const rl_entry *entry, enum rl_policy policy)",
+      "static": false,
+      "inline": false,
+      "params": [
+        {"name": "buf", "type": "rl_buffer *", "direction": "inout", "description": "Target buffer."},
+        {"name": "entry", "type": "const rl_entry *", "direction": "in", "description": "Entry to copy."},
+        {"name": "policy", "type": "enum rl_policy", "direction": null, "description": "What to do when the buffer is full."}
+      ],
+      "returns": "A status; rl_status_text() turns it into text.",
+      "brief": "Appends a copy of an entry.",
+      "detail": "Call rl_buffer_init first. When the buffer is full and policy is RL_KEEP_OLD the result is RL_ERR_FULL & nothing changes.",
+      "group": null,
+      "refs": [
+        {"where": "doc", "kind": "function", "name": "rl_buffer_init"},
+        {"where": "doc", "kind": "function", "name": "rl_status_text"},
+        {"where": "doc", "kind": "enumvalue", "name": "RL_KEEP_OLD"},
+        {"where": "doc", "kind": "enumvalue", "name": "RL_ERR_FULL"},
+        {"where": "type", "kind": "enum", "name": "rl_status"},
+        {"where": "type", "kind": "enum", "name": "rl_policy"},
+        {"where": "type", "kind": "struct", "name": "rl_buffer"},
+        {"where": "type", "kind": "typedef", "name": "rl_entry"}
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "rl_buffer_visit",
+      "file": "include/rl_buffer.h",
+      "line": 58,
+      "signature": "int rl_buffer_visit(const rl_buffer *buf, rl_visit_fn *visit, void *user)",
+      "static": false,
+      "inline": false,
+      "params": [
+        {"name": "buf", "type": "const rl_buffer *", "direction": "in", "description": "Buffer to walk."},
+        {"name": "visit", "type": "rl_visit_fn *", "direction": "in", "description": "Called once per entry."},
+        {"name": "user", "type": "void *", "direction": "inout", "description": "Passed through to visit unchanged."}
+      ],
+      "returns": "The first non-zero value returned by visit, or 0.",
+      "brief": "Visits every entry, oldest first.",
+      "detail": "",
+      "group": "rl_core",
+      "refs": [
+        {"where": "type", "kind": "struct", "name": "rl_buffer"},
+        {"where": "type", "kind": "typedef", "name": "rl_visit_fn"}
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "rl_buffer_on_drop",
+      "file": "include/rl_buffer.h",
+      "line": 66,
+      "signature": "void rl_buffer_on_drop(rl_buffer *buf, rl_drop_fn drop)",
+      "static": false,
+      "inline": false,
+      "params": [
+        {"name": "buf", "type": "rl_buffer *", "direction": "inout", "description": "Buffer to change."},
+        {"name": "drop", "type": "rl_drop_fn", "direction": "in", "description": "New callback, or null for none."}
+      ],
+      "returns": null,
+      "brief": "Sets the function told about dropped entries.",
+      "detail": "",
+      "group": null,
+      "refs": [
+        {"where": "type", "kind": "struct", "name": "rl_buffer"},
+        {"where": "type", "kind": "typedef", "name": "rl_drop_fn"}
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "rl_buffer_next",
+      "file": "include/rl_buffer.h",
+      "line": 69,
+      "signature": "unsigned int rl_buffer_next(const rl_buffer *buf)",
+      "static": false,
+      "inline": false,
+      "params": [{"name": "buf", "type": "const rl_buffer *", "direction": null, "description": null}],
+      "returns": null,
+      "brief": "Returns the slot that the next rl_buffer_push() call fills.",
+      "detail": "",
+      "group": null,
+      "refs": [
+        {"where": "doc", "kind": "function", "name": "rl_buffer_push"},
+        {"where": "type", "kind": "struct", "name": "rl_buffer"}
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "rl_buffer_count",
+      "file": "include/rl_buffer.h",
+      "line": 72,
+      "signature": "unsigned int rl_buffer_count(const rl_buffer *buf)",
+      "static": false,
+      "inline": false,
+      "params": [{"name": "buf", "type": "const rl_buffer *", "direction": null, "description": null}],
+      "returns": null,
+      "brief": "Counts the stored entries.",
+      "detail": "",
+      "group": null,
+      "refs": [{"where": "type", "kind": "struct", "name": "rl_buffer"}]
+    },
+    {
+      "kind": "function",
+      "name": "rl_buffer_clear",
+      "file": "include/rl_buffer.h",
+      "line": 82,
+      "signature": "void rl_buffer_clear(rl_buffer *buf)",
+      "static": false,
+      "inline": false,
+      "params": [{"name": "buf", "type": "rl_buffer *", "direction": null, "description": "Buffer to empty."}],
+      "returns": null,
+      "brief": "Empties the buffer.",
+      "detail": "Kept for old callers. Use rl_buffer_init() instead.",
+      "group": null,
+      "refs": [
+        {"where": "doc", "kind": "function", "name": "rl_buffer_init"},
+        {"where": "type", "kind": "struct", "name": "rl_buffer"}
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "rl_buffer_dropped",
+      "file": "include/rl_buffer.h",
+      "line": 86,
+      "signature": "unsigned long rl_buffer_dropped(const rl_buffer *buf)",
+      "static": false,
+      "inline": false,
+      "params": [{"name": "buf", "type": "const rl_buffer *", "direction": null, "description": null}],
+      "returns": null,
+      "brief": "Counts the entries dropped since rl_buffer_init().",
+      "detail": "",
+      "group": null,
+      "refs": [
+        {"where": "doc", "kind": "function", "name": "rl_buffer_init"},
+        {"where": "type", "kind": "struct", "name": "rl_buffer"}
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "rl_buffer_rebase",
+      "file": "include/rl_buffer.h",
+      "line": 94,
+      "signature": "void rl_buffer_rebase(rl_buffer *buf, rl_entry *slots)",
+      "static": false,
+      "inline": false,
+      "params": [
+        {"name": "buf", "type": "rl_buffer *", "direction": null, "description": null},
+        {"name": "slots", "type": "rl_entry *", "direction": null, "description": null}
+      ],
+      "returns": null,
+      "brief": "Moves a buffer to new storage of the same capacity.",
+      "detail": "",
+      "group": null,
+      "refs": [
+        {"where": "type", "kind": "struct", "name": "rl_buffer"},
+        {"where": "type", "kind": "typedef", "name": "rl_entry"}
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "rl_min",
+      "file": "include/rl_buffer.h",
+      "line": 98,
+      "signature": "static unsigned int rl_min(unsigned int a, unsigned int b)",
+      "static": true,
+      "inline": true,
+      "params": [
+        {"name": "a", "type": "unsigned int", "direction": null, "description": null},
+        {"name": "b", "type": "unsigned int", "direction": null, "description": null}
+      ],
+      "returns": null,
+      "brief": "Smaller of two counts, defined here for the inline helpers.",
+      "detail": "",
+      "group": null,
+      "refs": []
+    }
+  ],
+  "must_not_appear": [
+    {"name": "rl_buffer_no_stats", "reason": "RL_HAVE_STATS=1 turns its #else branch off."},
+    {"name": "rl_private_reset", "reason": "EXCLUDE covers include/detail."},
+    {"name": "rl_private.h", "reason": "EXCLUDE covers include/detail."},
+    {"name": "RL_COUNT_T", "reason": "PREDEFINED defines it, so the fallback #define is skipped."},
+    {"name": "RL_DEPRECATED", "reason": "PREDEFINED defines it, so the fallback #define is skipped."},
+    {"name": "RL_CORE_H", "reason": "It is the include guard of its header."},
+    {"name": "RL_BUFFER_H", "reason": "It is the include guard of its header."}
+  ]
+}
