@@ -104,9 +104,12 @@ changes, and it changes to the same value with both tools. In the demo edit, 4 o
   header, a comment edit left 9 of them old with stock and with doxinc. The optional
   [contrib/breathe_dependencies.py](../contrib/breathe_dependencies.py) fixes it for
   both: 0 pages left old. Upstream: [#1093](https://github.com/breathe-doc/breathe/issues/1093).
-- **Every Breathe page depends on `index.xml`.** Adding, renaming, removing or
-  re-typing one symbol changes that file, so Sphinx reads every page again. Only
-  edits that keep all declarations, such as comments, stay local.
+- **With that extension on, every Breathe page depends on `index.xml`.** Adding,
+  renaming, removing or re-typing one symbol changes that file, so Sphinx reads every
+  page again. Only edits that keep all declarations, such as comments, stay local.
+  Without the extension, Breathe notes `index.xml` only for the first page that loads
+  it. A rename then reads fewer pages, but others that show the same header can stay
+  out of date. All site timings here were taken with the extension on.
 - **Deleting an XML file stops the next Sphinx build** with Breathe 5.1.0. doxinc
   leaves a small empty file in its place; `--clean` removes those.
 - **Sphinx 9.2.0 reports false duplicates** when it reads a page with
